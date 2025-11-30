@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Marked.js for Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button id="new-chat-btn" class="new-chat-btn">
+                    <i class="ph ph-plus"></i>
+                    <span>New Chat</span>
+                </button>
+                <button id="sidebar-close" class="icon-btn mobile-only">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+
+            <div class="history-container">
+                <div class="history-label">Recent</div>
+                <ul id="chat-history-list" class="chat-history-list">
+                    <!-- History items will be injected here -->
+                </ul>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="theme-toggle" class="theme-toggle-btn" title="Toggle theme">
+                    <i class="ph ph-moon"></i>
+                </button>
+                <button class="user-profile">
+                    <div class="avatar">U</div>
+                    <div class="user-info">
+                        <span class="name">User</span>
+                        <span class="plan">Pro Plan</span>
+                    </div>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-interface">
+            <!-- Desktop Sidebar Toggle -->
+            <button id="desktop-sidebar-toggle" class="desktop-sidebar-toggle">
+                <i class="ph ph-sidebar-simple"></i>
+            </button>
+
+            <!-- Mobile Header -->
+            <header class="mobile-header">
+                <button id="mobile-menu-btn" class="icon-btn">
+                    <i class="ph ph-list"></i>
+                </button>
+                <span class="brand-name">AI Assistant</span>
+            </header>
+
+            <!-- Welcome Screen -->
+            <div id="welcome-screen" class="welcome-screen">
+                <div class="brand-icon">
+                    <i class="ph ph-sparkle"></i>
+                </div>
+                <h1>Hi, there</h1>
+                <h2>Can I help you with anything?</h2>
+                <p class="subtitle">Ready to assist you with anything you need, from answering questions to providing
+                    recommendations.</p>
+
+                <div class="suggestion-cards">
+                    <button class="card" onclick="setInput('Plan a trip to Japan')">
+                        <div class="card-icon"><i class="ph ph-airplane-tilt"></i></div>
+                        <div class="card-text">
+                            <h3>Plan a trip</h3>
+                            <p>To Japan in 2025</p>
+                        </div>
+                    </button>
+                    <button class="card" onclick="setInput('Explain quantum computing')">
+                        <div class="card-icon"><i class="ph ph-brain"></i></div>
+                        <div class="card-text">
+                            <h3>Explain concepts</h3>
+                            <p>Like quantum computing</p>
+                        </div>
+                    </button>
+                    <button class="card" onclick="setInput('Write a python script for scraping')">
+                        <div class="card-icon"><i class="ph ph-code"></i></div>
+                        <div class="card-text">
+                            <h3>Write code</h3>
+                            <p>Python script for scraping</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div id="chat-container" class="chat-container hidden">
+                <div id="chat-messages" class="chat-messages">
+                    <!-- Messages will be injected here -->
+                </div>
+                <!-- Typing Indicator -->
+                <div id="typing-indicator" class="message ai hidden">
+                    <div class="message-content typing">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area-wrapper">
+                <div class="input-container">
+                    <button class="attach-btn" title="Attach file (Demo)">
+                        <i class="ph ph-paperclip"></i>
+                    </button>
+                    <textarea id="user-input" placeholder="Ask anything..." rows="1"></textarea>
+                    <button id="send-btn" class="send-btn" disabled>
+                        <i class="ph ph-paper-plane-right"></i>
+                    </button>
+                </div>
+                <div class="disclaimer">
+                    AI can make mistakes. Please check important information.
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
